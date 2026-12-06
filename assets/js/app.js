@@ -14,6 +14,7 @@
     calendar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.4"/><path d="M7.5 3v4M16.5 3v4M3.5 10h17"/></svg>',
     calendarPlus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.4"/><path d="M7.5 3v4M16.5 3v4M3.5 10h17M12 13.2v5M9.5 15.7h5"/></svg>',
     check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.8 12.4 4.6 4.6 9.8-10.4"/></svg>',
+    circle: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="12" cy="12" r="8.4"/></svg>',
     trash: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 7h15M9.5 7V4.8h5V7M6.5 7l.9 12.2h9.2L17.5 7M10 11v4.6M14 11v4.6"/></svg>',
     pencil: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 19.5h4l10-10a2.5 2.5 0 0 0-3.5-3.5l-10 10v3.5Z"/><path d="m13.8 7.2 3 3"/></svg>',
     download: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5v11M7.5 10.5 12 15l4.5-4.5M4.5 19.5h15"/></svg>',
@@ -280,7 +281,7 @@
           '<span class="amount' + (it.amount ? '' : ' zero') + '">' + escapeHtml(amountText(it.amount)) + '</span>' +
           '<span class="date">' + escapeHtml(it.used ? '사용 완료' : ddayPhrase(diff)) + '</span>' +
           '<div class="ticket-actions">' +
-            '<button type="button" class="icon-btn" data-act="toggle" aria-pressed="' + (it.used ? 'true' : 'false') + '" aria-label="' + (it.used ? '사용 완료 해제' : '사용 완료로 표시') + '" title="' + (it.used ? '사용 완료 해제' : '사용 완료로 표시') + '">' + ICONS.check + '</button>' +
+            '<button type="button" class="icon-btn" data-act="toggle" aria-pressed="' + (it.used ? 'true' : 'false') + '" aria-label="' + (it.used ? '사용 완료 해제' : '사용 완료로 표시') + '" title="' + (it.used ? '사용 완료 해제' : '사용 완료로 표시') + '">' + (it.used ? ICONS.check : ICONS.circle) + '</button>' +
             '<button type="button" class="icon-btn" data-act="ics" aria-label="이 항목을 캘린더 파일로 내려받기" title="캘린더(.ics)로 내려받기">' + ICONS.calendarPlus + '</button>' +
             '<button type="button" class="icon-btn" data-act="edit" aria-label="수정" title="수정">' + ICONS.pencil + '</button>' +
             '<button type="button" class="icon-btn danger" data-act="delete" aria-label="삭제" title="삭제">' + ICONS.trash + '</button>' +
@@ -470,6 +471,10 @@
       action: {
         label: '되돌리기',
         onClick: function () {
+          if (state.items.some(function (x) { return x.id === it.id; })) {
+            toast('이미 목록에 있는 항목입니다.');
+            return;
+          }
           state.items.splice(Math.min(idx, state.items.length), 0, it);
           save();
           render();
@@ -701,6 +706,7 @@
       });
       box.appendChild(b);
     }
+    while (area.children.length >= 3) area.removeChild(area.firstElementChild);
     area.appendChild(box);
     var ms = opts.duration || 4200;
     setTimeout(function () {

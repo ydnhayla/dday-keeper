@@ -162,13 +162,18 @@ with sync_playwright() as p:
     # 삭제 + 되돌리기
     page.locator('.ticket[data-id="%s"] [data-act="delete"]' % first_id).click()
     check("delete removed", page.locator(".ticket").count() == 3, page.locator(".ticket").count())
-    page.locator(".toast button").first.click()
+    page.locator(".toast button").last.click()
     check("undo restored", page.locator(".ticket").count() == 4, page.locator(".ticket").count())
+    names = page.locator(".ticket h3").all_inner_texts()
+    check("no duplicate items after undo", len(names) == len(set(names)), names)
+    check("tab counts consistent", text(page, '[data-count="coupon"]') == "2" and text(page, '[data-count="expired"]') == "1", text(page, '[data-count="coupon"]') + "/" + text(page, '[data-count="expired"]'))
 
     # 전체 삭제 취소
     page.click("#wipeBtn")
     page.wait_for_selector("#wipeDialog[open]")
+    dlg_hide = page.add_style_tag(content="#toastArea{display:none!important}")
     shot(page, "03-wipe-dialog.png")
+    dlg_hide.evaluate("el => el.remove()")
     page.click('[data-wipe="no"]')
     check("wipe cancel", page.locator(".ticket").count() == 4)
 

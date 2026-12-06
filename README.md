@@ -32,7 +32,7 @@ D-Day 카운트다운, 3일 이내 빨간 배지, 카테고리 필터, 사용완
 | `assets/js/app.js` | 앱 로직 (직접 작성, 의존성 없음) |
 | `assets/img/` | 로고·아이콘·공유 이미지 (직접 제작) |
 | `tools/make-assets.py` | 아이콘·OG 이미지 생성 스크립트 (Pillow 사용, 빌드 시에만) |
-| `tools/test-site.py` | Playwright 기능·접근성·반응형 QA 스크립트 (66개 검사) |
+| `tools/test-site.py` | Playwright 기능·접근성·반응형 QA 스크립트 (68개 검사) |
 | `REVIEW.md` | 저작권·법률 점검 결과와 법령 출처 |
 | `sitemap.xml` / `robots.txt` / `manifest.webmanifest` | 검색·설치 안내 |
 
