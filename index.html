@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>만료일 지킴이 — 기프티콘·구독 무료체험·쿠폰 D-Day 관리</title>
+<meta name="description" content="기프티콘, 구독 무료체험 해지 예정일, 포인트·할인쿠폰을 등록하면 D-Day 카운트다운과 사라질 금액을 한눈에 보여 줍니다. 사용완료 체크, 카테고리 필터, 캘린더 .ics 내보내기(3일·1일 전 알림), JSON 백업까지. 설치·회원가입 없이 브라우저에서만 동작합니다.">
+<meta name="keywords" content="기프티콘 유효기간, 구독 무료체험 해지, 쿠폰 만료일, D-DAY 관리, 기프티콘 환불, 캘린더 ics">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://ydnhayla.github.io/dday-keeper/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="만료일 지킴이">
+<meta property="og:title" content="만료일 지킴이 — 사라지기 전에, 챙기세요">
+<meta property="og:description" content="기프티콘·구독 무료체험·쿠폰의 만료일을 한곳에. D-Day와 사라질 금액을 바로 보여 주고, 캘린더 알림(.ics)과 백업까지. 서버 전송 없는 브라우저 앱.">
+<meta property="og:url" content="https://ydnhayla.github.io/dday-keeper/">
+<meta property="og:image" content="https://ydnhayla.github.io/dday-keeper/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="만료일 지킴이 — 사라지기 전에, 챙기세요">
+<meta name="twitter:description" content="기프티콘·구독 무료체험·쿠폰의 만료일을 한곳에. D-Day, 사라질 금액, 캘린더 알림(.ics), JSON 백업.">
+<meta name="twitter:image" content="https://ydnhayla.github.io/dday-keeper/assets/img/og.png">
+<meta name="theme-color" content="#f7f2e7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121619" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="./assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./assets/img/touch-icon.png">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="stylesheet" href="./assets/css/style.css?v=1">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebSite","@id":"https://ydnhayla.github.io/dday-keeper/#website","url":"https://ydnhayla.github.io/dday-keeper/","name":"만료일 지킴이","alternateName":"D-Day Keeper","inLanguage":"ko-KR","description":"기프티콘·구독 무료체험·쿠폰의 만료일을 관리하는 무료 웹 도구."},
+{"@type":"WebApplication","name":"만료일 지킴이","url":"https://ydnhayla.github.io/dday-keeper/#app","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (웹 브라우저)","browserRequirements":"자바스크립트를 켠 최신 브라우저","inLanguage":"ko-KR","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"description":"기프티콘, 구독 무료체험(해지 예정일), 포인트·할인쿠폰을 등록하면 D-Day 카운트다운, 만료 임박 배지, 사용완료 체크, 금액 합산, 캘린더 .ics 내보내기, JSON 백업·복원을 제공한다. 모든 데이터는 브라우저 localStorage에만 저장된다.","featureList":["D-Day 카운트다운과 만료 임박 배지","카테고리 필터와 검색","사용완료 체크와 금액 합산","캘린더 .ics 내보내기(3일 전·1일 전 알림)","JSON 백업·복원"],"publisher":{"@type":"Organization","name":"만료일 지킴이","url":"https://ydnhayla.github.io/dday-keeper/"}},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"입력한 내용이 서버로 전송되나요?","acceptedAnswer":{"@type":"Answer","text":"아니요. 항목은 사용자의 브라우저 localStorage에만 저장되고 외부 서버로 전송되지 않습니다. 회원가입·로그인·결제도 없습니다. 다른 기기와 공유하려면 JSON 백업 파일을 직접 옮겨 복원하면 됩니다."}},
+{"@type":"Question","name":"캘린더에 어떻게 등록하나요?","acceptedAnswer":{"@type":"Answer","text":"‘전체 일정 .ics 내려받기’를 누르면 파일이 저장됩니다. 파일을 탭하면 구글 캘린더나 삼성 캘린더 같은 앱이 열리며 등록할 수 있습니다. PC에서는 구글 캘린더의 설정 > 가져오기로 같은 파일을 올리면 됩니다."}},
+{"@type":"Question","name":"알림은 언제 오나요?","acceptedAnswer":{"@type":"Answer","text":"내보낸 일정에는 만료 3일 전과 1일 전 오전 9시 알림이 들어 있습니다. 등록할 때 알림 항목을 끄면 해당 알림은 빠집니다. 알림 시각은 캘린더 앱 설정에 따라 조금 달라질 수 있습니다."}},
+{"@type":"Question","name":"사용완료로 체크하면 어떻게 되나요?","acceptedAnswer":{"@type":"Answer","text":"목록에서 ‘사용 완료’ 탭으로 옮겨지고, 금액은 ‘지금까지 챙긴 돈’에 합산됩니다. 실수로 눌렀다면 같은 체크 버튼을 다시 눌러 되돌릴 수 있습니다."}},
+{"@type":"Question","name":"기한이 지난 항목은 왜 지우지 않고 남기나요?","acceptedAnswer":{"@type":"Answer","text":"기프티콘은 유효기간이 지나도 구매일이나 충전일부터 5년 안이면 미사용 금액의 환불을 요청할 수 있습니다. 그래서 지난 항목을 따로 모아 두고 환불·연장 대상인지 확인할 수 있게 했습니다."}},
+{"@type":"Question","name":"휴대폰과 PC에서 같은 목록을 볼 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"아니요. 데이터는 그 브라우저에만 저장되므로 기기끼리 자동으로 동기화되지 않습니다. ‘JSON 백업’으로 파일을 내려받아 다른 기기에서 ‘JSON 복원’으로 불러오면 됩니다."}},
+{"@type":"Question","name":"금액을 꼭 입력해야 하나요?","acceptedAnswer":{"@type":"Answer","text":"아니요. 금액을 비워 두어도 D-Day와 알림은 그대로 동작합니다. 금액을 넣으면 사라질 돈과 챙긴 돈이 합산되어 더 유용합니다."}},
+{"@type":"Question","name":"저장한 데이터를 모두 지우려면 어떻게 하나요?","acceptedAnswer":{"@type":"Answer","text":"목록 아래 ‘내 데이터’ 영역의 ‘모든 항목 삭제’를 누르면 이 브라우저에 저장된 항목이 모두 지워집니다. 삭제한 내용은 되돌릴 수 없으니 필요한 항목은 먼저 JSON으로 백업하세요."}},
+{"@type":"Question","name":"시크릿 모드에서도 쓸 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"화면은 동작하지만 시크릿(비공개) 창을 닫으면 저장한 내용이 사라집니다. 계속 쓰려면 일반 창에서 열어 주세요."}}
+]}
+]}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="logo" href="./">
+      <svg class="logo-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <path d="M4 9.5A2.5 2.5 0 0 1 6.5 7h27A2.5 2.5 0 0 1 36 9.5v5.2a5.3 5.3 0 0 0 0 10.6v5.2a2.5 2.5 0 0 1-2.5 2.5h-27A2.5 2.5 0 0 1 4 30.5v-5.2a5.3 5.3 0 0 0 0-10.6V9.5Z" fill="#0e5f55"/>
+        <path d="M13 10v20" stroke="#fffdf7" stroke-width="1.6" stroke-dasharray="2.5 3" opacity=".72"/>
+        <circle cx="24" cy="20" r="7.2" fill="#fffdf7"/>
+        <path d="M24 15.6V20l3 1.8" stroke="#0e5f55" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="logo-name">만료일 지킴이<small>D-Day Keeper</small></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false">
+      메뉴
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav class="nav" id="site-nav" aria-label="주요 섹션">
+      <a href="#app">내 목록</a>
+      <a href="#calendar">캘린더 등록</a>
+      <a href="#guide">가이드</a>
+      <a href="#faq">FAQ</a>
+      <a class="nav-cta" href="#add-form">항목 추가</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow"><span class="dot"></span>기프티콘 · 무료체험 · 쿠폰 만료일 관리</p>
+        <h1>사라지기 전에,<br><span class="hl">챙기세요</span></h1>
+        <p class="lede">기프티콘, 구독 무료체험 해지 예정일, 포인트·할인쿠폰을 한곳에 모읍니다. D-Day로 세어 주고, 3일 안에 끝나는 항목은 빨간 배지로, 이미 지난 항목은 따로 보여 드려요. 금액까지 합산해 드립니다.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#add-form">첫 항목 등록하기
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6.5 18.5 12 13 17.5"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="#calendar">캘린더 알림 받기</a>
+        </div>
+        <div class="hero-note">
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 20 7v6c0 4.4-3.3 7.6-8 8.5-4.7-.9-8-4.1-8-8.5V7l8-3.5Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>회원가입 없음</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10.5" rx="2"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10"/></svg>서버 전송 없음</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7.5 10.5 12 15l4.5-4.5M4.5 19.5h15"/></svg>무료</span>
+        </div>
+      </div>
+
+      <aside class="board" aria-label="만료 요약 영수증">
+        <div class="board-head"><b>만료 영수증</b><span class="stamp">D-DAY</span></div>
+        <div class="board-total">
+          <div class="label">지금 쓸 수 있는 돈</div>
+          <div class="value"><span id="heroUsable">0</span><small>원</small></div>
+        </div>
+        <ul class="board-rows">
+          <li><span class="k">3일 안에 사라짐</span><span class="v urgent"><span id="heroSoon">0</span><small>원</small></span></li>
+          <li><span class="k">이미 지난 미사용</span><span class="v muted"><span id="heroExpired">0</span><small>원</small></span></li>
+          <li><span class="k">지금까지 챙긴 돈</span><span class="v"><span id="heroUsed">0</span><small>원</small></span></li>
+        </ul>
+        <p class="board-foot" id="heroNote">아직 등록한 항목이 없습니다. 아래에서 첫 항목을 추가해 보세요.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section" id="app">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">내 만료 목록</span>
+          <h2>등록하고, 세고, 챙기세요</h2>
+          <p>이름과 만료일만 있으면 시작할 수 있습니다. 금액을 넣으면 놓칠 돈과 챙긴 돈이 자동으로 합산됩니다.</p>
+        </div>
+      </div>
+
+      <div class="summary-cards" aria-live="polite">
+        <div class="s-card good"><div class="k">지금까지 챙긴 돈 <span id="cntUsed" class="muted"></span></div><div class="v"><span id="sumUsed">0</span><small>원</small></div></div>
+        <div class="s-card"><div class="k">쓸 수 있는 돈 <span id="cntUsable" class="muted"></span></div><div class="v"><span id="sumUsable">0</span><small>원</small></div></div>
+        <div class="s-card danger"><div class="k">3일 안에 만료 <span id="cntSoon" class="muted"></span></div><div class="v"><span id="sumSoon">0</span><small>원</small></div></div>
+        <div class="s-card"><div class="k">지난 미사용 <span id="cntExpired" class="muted"></span></div><div class="v"><span id="sumExpired">0</span><small>원</small></div></div>
+      </div>
+
+      <form class="panel" id="add-form" novalidate>
+        <div class="form-title">
+          <h3 id="formTitle">새 항목 등록</h3>
+          <span class="badge-edit cat">수정 중</span>
+        </div>
+        <div class="form-grid">
+          <div class="field span-2">
+            <label for="itemName">상품·서비스 이름 <span class="hint">필수</span></label>
+            <input type="text" id="itemName" name="name" maxlength="80" autocomplete="off" placeholder="예: 스타벅스 아메리카노 T, 넷플릭스 무료체험" required>
+          </div>
+          <div class="field span-2">
+            <span class="field-label">카테고리</span>
+            <div class="chips" role="radiogroup" aria-label="카테고리">
+              <input type="radio" name="category" id="catGifticon" value="gifticon" checked><label for="catGifticon">기프티콘</label>
+              <input type="radio" name="category" id="catTrial" value="trial"><label for="catTrial">구독체험</label>
+              <input type="radio" name="category" id="catCoupon" value="coupon"><label for="catCoupon">쿠폰</label>
+              <input type="radio" name="category" id="catEtc" value="etc"><label for="catEtc">기타</label>
+            </div>
+          </div>
+          <div class="field">
+            <label for="itemAmount">금액 <span class="hint">선택</span></label>
+            <div class="input-money"><input type="number" id="itemAmount" name="amount" min="0" max="1000000000" step="100" inputmode="numeric" placeholder="0"></div>
+          </div>
+          <div class="field">
+            <label for="itemExpires">만료일 <span class="hint">필수</span></label>
+            <input type="date" id="itemExpires" name="expires" required>
+          </div>
+          <div class="field span-2">
+            <label for="itemMemo">메모 <span class="hint">선택</span></label>
+            <input type="text" id="itemMemo" name="memo" maxlength="120" autocomplete="off" placeholder="사용처 · 결제수단 · 선물한 사람 등">
+          </div>
+          <div class="field span-2">
+            <span class="field-label">캘린더 알림</span>
+            <div class="remind-row">
+              <label class="check"><input type="checkbox" id="remind3" checked>만료 3일 전</label>
+              <label class="check"><input type="checkbox" id="remind1" checked>만료 1일 전</label>
+              <span class="hint">.ics로 내보낼 때 오전 9시 알림으로 들어갑니다.</span>
+            </div>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary" id="submitBtn">등록하기</button>
+          <button type="button" class="btn btn-ghost" id="cancelEdit" hidden>수정 취소</button>
+          <span class="spacer"></span>
+          <span class="note">입력한 내용은 <b>이 브라우저에만</b> 저장됩니다.</span>
+        </div>
+      </form>
+
+      <div class="app-toolbar">
+        <div class="tabs" role="group" aria-label="카테고리 필터">
+          <button type="button" class="tab" data-filter="all" aria-pressed="true">전체 <span class="count" data-count="all"></span></button>
+          <button type="button" class="tab" data-filter="gifticon" aria-pressed="false">기프티콘 <span class="count" data-count="gifticon"></span></button>
+          <button type="button" class="tab" data-filter="trial" aria-pressed="false">구독체험 <span class="count" data-count="trial"></span></button>
+          <button type="button" class="tab" data-filter="coupon" aria-pressed="false">쿠폰 <span class="count" data-count="coupon"></span></button>
+          <button type="button" class="tab" data-filter="etc" aria-pressed="false">기타 <span class="count" data-count="etc"></span></button>
+          <button type="button" class="tab" data-filter="used" aria-pressed="false">사용완료 <span class="count" data-count="used"></span></button>
+          <button type="button" class="tab" data-filter="expired" aria-pressed="false">지난 항목 <span class="count" data-count="expired"></span></button>
+        </div>
+        <div class="tool-right">
+          <div class="search-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.4"/><path d="m16 16 4 4"/></svg>
+            <label class="visually-hidden" for="searchInput">목록 검색</label>
+            <input type="search" id="searchInput" placeholder="이름·메모 검색">
+          </div>
+          <label class="visually-hidden" for="sortSelect">정렬</label>
+          <select id="sortSelect">
+            <option value="due">만료 임박순</option>
+            <option value="amount">금액 높은순</option>
+            <option value="added">최근 등록순</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="itemList" class="list"></div>
+
+      <div class="export-bar" id="data">
+        <p><strong>내 데이터</strong> · 백업 파일은 직접 보관하세요. 서버에는 아무것도 없습니다.</p>
+        <span class="spacer"></span>
+        <button type="button" class="btn btn-sm btn-ghost" id="backupBtn">JSON 백업</button>
+        <button type="button" class="btn btn-sm btn-ghost" id="restoreBtn">JSON 복원</button>
+        <input type="file" id="importFile" accept="application/json,.json" class="visually-hidden" aria-label="백업 파일 선택">
+        <button type="button" class="btn btn-sm btn-danger" id="wipeBtn">모든 항목 삭제</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="calendar">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">캘린더 알림</span>
+          <h2>캘린더가 대신 기억하게</h2>
+          <p>목록을 <strong>.ics</strong> 파일로 내보내면 구글 캘린더·삼성 캘린더에 만료일이 종일 일정으로 들어갑니다. 만료 3일 전과 1일 전 오전 9시 알림도 함께 넣어 드립니다.</p>
+        </div>
+        <button type="button" class="btn btn-primary" id="exportAllBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.4"/><path d="M7.5 3v4M16.5 3v4M3.5 10h17M12 13.2v5M9.5 15.7h5"/></svg>
+          전체 일정 .ics 내려받기
+        </button>
+      </div>
+
+      <div class="steps">
+        <div class="step">
+          <h3>내려받기</h3>
+          <p>위 버튼을 누르면 <code>.ics</code> 파일이 저장됩니다. 사용완료·기한 지난 항목은 빠지고, 챙길 항목만 들어갑니다. 항목 카드의 캘린더 버튼으로 하나씩 받을 수도 있습니다.</p>
+        </div>
+        <div class="step">
+          <h3>열기</h3>
+          <p>휴대폰에서 파일을 탭하면 구글 캘린더나 삼성 캘린더가 열리며 일정 등록 화면이 뜹니다. PC에서는 구글 캘린더의 <strong>설정 &gt; 가져오기</strong>에서 같은 파일을 올리세요.</p>
+        </div>
+        <div class="step">
+          <h3>확인</h3>
+          <p>만료일이 종일 일정으로, 3일 전·1일 전 오전 9시 알림이 함께 등록됩니다. 캘린더 앱 설정에 따라 알림 시각은 조금 달라질 수 있으니 한 번 확인해 주세요.</p>
+        </div>
+      </div>
+
+      <div class="callout" style="margin-top:1.3rem;background:var(--amber-soft);border-left:4px solid var(--amber);border-radius:0 10px 10px 0;padding:.9rem 1.1rem">
+        <p style="margin:0;font-size:.9rem;color:var(--ink-2)"><strong>알림이 안 와요.</strong> 캘린더 앱에서 알림이 꺼져 있거나, 일정을 가져온 뒤 알림 권한을 허용하지 않았을 수 있습니다. 삼성 캘린더는 앱 설정 &gt; 알림, 구글 캘린더는 각 일정의 알림 항목을 확인해 주세요. 항목 내용을 고쳤다면 다시 내보내 최신 일정으로 등록하는 편이 안전합니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="guide">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">가이드</span>
+          <h2>놓치지 않으려면, 규정부터</h2>
+          <p>무료체험 해지 시점과 기프티콘 환불 기준은 생각보다 넉넉합니다. 공식 자료를 확인해 정리했습니다.</p>
+        </div>
+      </div>
+      <div class="guide-grid">
+        <a class="guide-card" href="./guide/subscription-trial.html">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.2"/><path d="M12 7.4V12l3.2 2"/></svg></span>
+          <h3>구독 무료체험, 언제 해지할까</h3>
+          <p>애플은 체험 종료 24시간 전, 구글 플레이는 결제 48시간 전 승인까지. 체험 중 해지하면 바로 끝나는 서비스와 기간을 다 쓰는 서비스의 차이도 정리했습니다.</p>
+          <span class="more">해지 타이밍 보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6.5 18.5 12 13 17.5"/></svg></span>
+        </a>
+        <a class="guide-card" href="./guide/gifticon-refund.html">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h11A2.5 2.5 0 0 1 20 8.5v2a3.5 3.5 0 0 0 0 7v1A2.5 2.5 0 0 1 17.5 21h-11A2.5 2.5 0 0 1 4 18.5v-1a3.5 3.5 0 0 0 0-7v-2Z"/><path d="M13 9v6"/></svg></span>
+          <h3>기프티콘 유효기간·환불</h3>
+          <p>기한이 지나도 5년 안이면 환불됩니다. 2025년 9월 개정 기준(5만원 이하 90%, 초과 95%, 포인트 100%)과 3개월 단위 연장, 30일 전 통지 의무를 표로 정리했습니다.</p>
+          <span class="more">환불 기준 보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6.5 18.5 12 13 17.5"/></svg></span>
+        </a>
+        <a class="guide-card" href="./guide/dday-habits.html">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5h14v15H5z"/><path d="M8.5 8.5h7M8.5 12h7M8.5 15.5h4"/><path d="m14.5 16.2 1.3 1.3 2.7-3"/></svg></span>
+          <h3>주 1회 10분 정리 루틴</h3>
+          <p>기프티콘은 받은 날 바로 등록, 무료체험은 시작한 날 해지 예정일을 적기. 매주 월요일 10분이면 한 달에 몇만 원을 지킬 수 있습니다.</p>
+          <span class="more">루틴 보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6.5 18.5 12 13 17.5"/></svg></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="wrap-narrow">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">FAQ</span>
+          <h2>자주 묻는 질문</h2>
+        </div>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>입력한 내용이 서버로 전송되나요?</summary>
+          <div><p>아니요. 항목은 사용자의 브라우저 <strong>localStorage</strong>에만 저장되고 외부 서버로 전송되지 않습니다. 회원가입·로그인·결제도 없습니다. 다른 기기와 공유하려면 JSON 백업 파일을 직접 옮겨 복원하면 됩니다.</p></div>
+        </details>
+        <details>
+          <summary>캘린더에 어떻게 등록하나요?</summary>
+          <div><p>‘전체 일정 .ics 내려받기’를 누르면 파일이 저장됩니다. 파일을 탭하면 구글 캘린더나 삼성 캘린더 같은 앱이 열리며 등록할 수 있습니다. PC에서는 구글 캘린더의 <strong>설정 &gt; 가져오기</strong>로 같은 파일을 올리면 됩니다.</p></div>
+        </details>
+        <details>
+          <summary>알림은 언제 오나요?</summary>
+          <div><p>내보낸 일정에는 만료 <strong>3일 전과 1일 전 오전 9시</strong> 알림이 들어 있습니다. 등록할 때 알림 항목을 끄면 해당 알림은 빠집니다. 알림 시각은 캘린더 앱 설정에 따라 조금 달라질 수 있습니다.</p></div>
+        </details>
+        <details>
+          <summary>사용완료로 체크하면 어떻게 되나요?</summary>
+          <div><p>목록에서 ‘사용 완료’ 탭으로 옮겨지고, 금액은 ‘지금까지 챙긴 돈’에 합산됩니다. 실수로 눌렀다면 같은 체크 버튼을 다시 눌러 되돌릴 수 있습니다.</p></div>
+        </details>
+        <details>
+          <summary>기한이 지난 항목은 왜 지우지 않고 남기나요?</summary>
+          <div><p>기프티콘은 유효기간이 지나도 구매일이나 충전일부터 <strong>5년 안</strong>이면 미사용 금액의 환불을 요청할 수 있습니다. 그래서 지난 항목을 따로 모아 두고 환불·연장 대상인지 확인할 수 있게 했습니다. 자세한 기준은 <a href="./guide/gifticon-refund.html">기프티콘 환불 가이드</a>에 정리했습니다.</p></div>
+        </details>
+        <details>
+          <summary>휴대폰과 PC에서 같은 목록을 볼 수 있나요?</summary>
+          <div><p>아니요. 데이터는 그 브라우저에만 저장되므로 기기끼리 자동으로 동기화되지 않습니다. ‘JSON 백업’으로 파일을 내려받아 다른 기기에서 ‘JSON 복원’으로 불러오면 됩니다.</p></div>
+        </details>
+        <details>
+          <summary>금액을 꼭 입력해야 하나요?</summary>
+          <div><p>아니요. 금액을 비워 두어도 D-Day와 알림은 그대로 동작합니다. 금액을 넣으면 사라질 돈과 챙긴 돈이 합산되어 더 유용합니다.</p></div>
+        </details>
+        <details>
+          <summary>저장한 데이터를 모두 지우려면 어떻게 하나요?</summary>
+          <div><p>목록 아래 ‘내 데이터’ 영역의 ‘모든 항목 삭제’를 누르면 이 브라우저에 저장된 항목이 모두 지워집니다. 삭제한 내용은 되돌릴 수 없으니 필요한 항목은 먼저 <a href="#data">JSON으로 백업</a>하세요.</p></div>
+        </details>
+        <details>
+          <summary>시크릿 모드에서도 쓸 수 있나요?</summary>
+          <div><p>화면은 동작하지만 시크릿(비공개) 창을 닫으면 저장한 내용이 사라집니다. 계속 쓰려면 일반 창에서 열어 주세요.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <div class="next-cta">
+        <div>
+          <b>오늘 받은 기프티콘부터 넣어 보세요.</b>
+          <p>30초면 끝납니다. 만료일만 알아도 절반은 지킨 셈입니다.</p>
+        </div>
+        <a class="btn btn-primary" href="#add-form">항목 등록하기</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="logo" href="./">
+          <svg class="logo-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <path d="M4 9.5A2.5 2.5 0 0 1 6.5 7h27A2.5 2.5 0 0 1 36 9.5v5.2a5.3 5.3 0 0 0 0 10.6v5.2a2.5 2.5 0 0 1-2.5 2.5h-27A2.5 2.5 0 0 1 4 30.5v-5.2a5.3 5.3 0 0 0 0-10.6V9.5Z" fill="#fffdf7" opacity=".92"/>
+            <path d="M13 10v20" stroke="#1c2026" stroke-width="1.6" stroke-dasharray="2.5 3" opacity=".45"/>
+            <circle cx="24" cy="20" r="7.2" fill="#1c2026"/>
+            <path d="M24 15.6V20l3 1.8" stroke="#fffdf7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="logo-name">만료일 지킴이<small>D-Day Keeper</small></span>
+        </a>
+        <p>기프티콘·구독 무료체험·쿠폰의 만료일을 브라우저 안에서만 관리합니다. 입력한 내용은 서버로 가지 않습니다.</p>
+      </div>
+      <div>
+        <h4>이용</h4>
+        <ul class="foot-links">
+          <li><a href="#app">내 만료 목록</a></li>
+          <li><a href="#calendar">캘린더 등록(.ics)</a></li>
+          <li><a href="./guide/subscription-trial.html">무료체험 해지 타이밍</a></li>
+          <li><a href="./guide/gifticon-refund.html">기프티콘 환불 기준</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>사이트</h4>
+        <ul class="foot-links">
+          <li><a href="./about.html">소개</a></li>
+          <li><a href="./privacy.html">개인정보처리방침</a></li>
+          <li><a href="#faq">자주 묻는 질문</a></li>
+          <li><a href="#data">내 데이터 관리</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="year">2026</span> 만료일 지킴이 · 개인정보는 브라우저 밖으로 나가지 않습니다.</span>
+      <span class="fine">환불·해지 기준은 각 사업자 약관과 법령에 따라 달라질 수 있습니다.</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast-area" id="toastArea" aria-live="polite"></div>
+
+<dialog class="modal" id="importDialog" aria-labelledby="importTitle">
+  <h3 id="importTitle">백업을 어떻게 불러올까요?</h3>
+  <p id="importSummary">백업 항목을 읽고 있습니다.</p>
+  <p class="muted" style="font-size:.84rem">합치기는 같은 항목이 있으면 더 최근에 수정된 내용을 남깁니다. 덮어쓰기는 지금 목록을 지우고 백업 내용으로 바꿉니다.</p>
+  <div class="modal-actions">
+    <button type="button" class="btn btn-ghost" data-import="cancel">취소</button>
+    <button type="button" class="btn btn-soft" data-import="merge">합치기</button>
+    <button type="button" class="btn btn-primary" data-import="replace">덮어쓰기</button>
+  </div>
+</dialog>
+
+<dialog class="modal" id="wipeDialog" aria-labelledby="wipeTitle">
+  <h3 id="wipeTitle">모든 항목을 삭제할까요?</h3>
+  <p>이 브라우저에 저장된 목록이 모두 지워집니다. 되돌릴 수 없습니다. 필요한 항목은 먼저 JSON으로 백업해 주세요.</p>
+  <div class="modal-actions">
+    <button type="button" class="btn btn-ghost" data-wipe="no">취소</button>
+    <button type="button" class="btn btn-danger" data-wipe="yes">모두 삭제</button>
+  </div>
+</dialog>
+
+<script src="./assets/js/app.js?v=1" defer></script>
+</body>
+</html>

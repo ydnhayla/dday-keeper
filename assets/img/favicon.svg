@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="만료일 지킴이">
+  <rect width="64" height="64" rx="14" fill="#f7f2e7"/>
+  <path d="M10 18.5A4.5 4.5 0 0 1 14.5 14h35a4.5 4.5 0 0 1 4.5 4.5v8.2a8.3 8.3 0 0 0 0 16.6v8.2a4.5 4.5 0 0 1-4.5 4.5h-35A4.5 4.5 0 0 1 10 51.5v-8.2a8.3 8.3 0 0 0 0-16.6v-8.2Z" fill="#0e5f55"/>
+  <path d="M25 17v30" stroke="#fffdf7" stroke-width="2.4" stroke-dasharray="3.6 4.6" opacity=".7"/>
+  <circle cx="40" cy="32" r="10.5" fill="#fffdf7"/>
+  <path d="M40 25.6V32l4.4 2.7" fill="none" stroke="#0e5f55" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

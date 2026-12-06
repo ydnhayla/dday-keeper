@@ -1,0 +1,16 @@
+{
+  "name": "만료일 지킴이 — 기프티콘·구독·쿠폰 D-Day 관리",
+  "short_name": "만료일 지킴이",
+  "description": "기프티콘·구독 무료체험·쿠폰의 만료일과 사라질 금액을 브라우저에서만 관리합니다.",
+  "lang": "ko-KR",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f2e7",
+  "theme_color": "#0e5f55",
+  "icons": [
+    { "src": "./assets/img/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./assets/img/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

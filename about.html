@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>소개 — 만료일 지킴이 | 기프티콘·구독·쿠폰 D-Day 관리</title>
+<meta name="description" content="만료일 지킴이는 기프티콘·구독 무료체험·쿠폰의 만료일을 브라우저 안에서만 관리하는 무료 도구입니다. 만든 이유, 동작 방식, 지키는 원칙과 한계를 소개합니다.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://ydnhayla.github.io/dday-keeper/about.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="만료일 지킴이">
+<meta property="og:title" content="소개 — 만료일 지킴이">
+<meta property="og:description" content="기프티콘·구독 무료체험·쿠폰의 만료일을 브라우저 안에서만 관리하는 무료 도구.">
+<meta property="og:url" content="https://ydnhayla.github.io/dday-keeper/about.html">
+<meta property="og:image" content="https://ydnhayla.github.io/dday-keeper/assets/img/og.png">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f7f2e7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121619" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="./assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./assets/img/touch-icon.png">
+<link rel="stylesheet" href="./assets/css/style.css?v=1">
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="logo" href="./">
+      <svg class="logo-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <path d="M4 9.5A2.5 2.5 0 0 1 6.5 7h27A2.5 2.5 0 0 1 36 9.5v5.2a5.3 5.3 0 0 0 0 10.6v5.2a2.5 2.5 0 0 1-2.5 2.5h-27A2.5 2.5 0 0 1 4 30.5v-5.2a5.3 5.3 0 0 0 0-10.6V9.5Z" fill="#0e5f55"/>
+        <path d="M13 10v20" stroke="#fffdf7" stroke-width="1.6" stroke-dasharray="2.5 3" opacity=".72"/>
+        <circle cx="24" cy="20" r="7.2" fill="#fffdf7"/>
+        <path d="M24 15.6V20l3 1.8" stroke="#0e5f55" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="logo-name">만료일 지킴이<small>D-Day Keeper</small></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false">메뉴
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav class="nav" id="site-nav" aria-label="주요 섹션">
+      <a href="./#app">내 목록</a>
+      <a href="./#calendar">캘린더 등록</a>
+      <a href="./guide/subscription-trial.html">가이드</a>
+      <a href="./#faq">FAQ</a>
+      <a class="nav-cta" href="./#add-form">항목 추가</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="page-head">
+    <div class="wrap-narrow">
+      <p class="crumb"><a href="./">만료일 지킴이</a> / 소개</p>
+      <h1>작은 돈이 새는 자리를 막습니다</h1>
+      <p class="sub">기프티콘, 구독 무료체험, 할인쿠폰은 금액이 크지 않아서 잊기 쉽습니다. 잊으면 0원이 됩니다. 만료일 지킴이는 그 0원을 줄이려고 만든 무료 웹 도구입니다.</p>
+      <div class="meta-row"><span>운영 시작 2026-12-06</span><span>회원가입·로그인 없음</span><span>서버 전송 없음</span></div>
+    </div>
+  </div>
+
+  <article class="prose">
+    <div class="wrap-narrow">
+      <h2>무엇을 하는 도구인가</h2>
+      <p>기프티콘, 구독 무료체험의 해지 예정일, 포인트·할인쿠폰을 등록하면 다음을 보여 줍니다.</p>
+      <ul>
+        <li>만료까지 남은 날짜를 <strong>D-Day</strong>로 표시하고, 3일 안에 끝나는 항목은 빨간 배지로 구분합니다.</li>
+        <li>사용한 항목은 체크해 <strong>‘챙긴 돈’</strong>으로, 아직 못 쓴 항목은 <strong>‘쓸 수 있는 돈’</strong>으로 합산합니다.</li>
+        <li>만료 3일 전·1일 전 알림이 들어간 <strong>캘린더 파일(.ics)</strong>을 내보내 구글·삼성 캘린더에 등록할 수 있습니다.</li>
+        <li>목록을 <strong>JSON</strong>으로 백업하고 다른 기기에서 복원할 수 있습니다.</li>
+        <li>무료체험 해지 시점과 기프티콘 환불 기준을 공식 자료 확인일과 함께 정리한 가이드를 제공합니다.</li>
+      </ul>
+
+      <h2>왜 만들었나</h2>
+      <p>기프티콘의 유효기간은 90일처럼 짧은 경우가 많고, 무료체험은 종료일에 조용히 자동결제로 바뀝니다. 하나하나는 몇천 원이지만 한 해 모으면 적지 않은 돈입니다. 문제는 기억력이 아니라 <strong>확인할 한곳이 없다는 것</strong>이었습니다.</p>
+      <p>그래서 설치도, 가입도, 결제도 없이 브라우저에서 바로 쓰는 도구로 만들었습니다. 입력한 내용은 서버로 보내지 않고, 사용자의 브라우저에만 저장합니다.</p>
+
+      <h2>지키는 원칙</h2>
+      <ul>
+        <li><strong>직접 만든 것만 씁니다.</strong> 코드, 문구, SVG 아이콘, 공유 이미지를 이 사이트를 위해 직접 작성했습니다. 외부 글·이미지·스크린샷·오픈소스 코드를 복사하지 않았습니다.</li>
+        <li><strong>데이터를 모으지 않습니다.</strong> 계정도, 추적 도구도, 광고도 없습니다. 항목은 브라우저 localStorage에만 남습니다.</li>
+        <li><strong>외부 요청을 최소화합니다.</strong> 웹 폰트·CDN·분석 스크립트를 불러오지 않아, 페이지를 여는 것만으로 다른 회사에 접속 기록이 전달되지 않습니다.</li>
+        <li><strong>출처를 밝힙니다.</strong> 환불·해지 기준은 공식 자료를 확인해 정리하고, 글마다 확인일과 출처 링크를 적습니다.</li>
+        <li><strong>무료로 유지합니다.</strong> 유료 기능이나 한도가 없습니다.</li>
+      </ul>
+
+      <h2>한계도 분명히 적습니다</h2>
+      <ul>
+        <li>데이터는 <strong>그 브라우저에만</strong> 저장됩니다. 휴대폰과 PC가 자동으로 동기화되지 않습니다. 기기를 바꾸기 전에 JSON으로 백업하세요.</li>
+        <li>브라우저 데이터를 지우거나 시크릿 창을 닫으면 목록이 사라집니다. 서버에 사본이 없으므로 복구할 수 없습니다.</li>
+        <li>캘린더 알림은 사용하는 캘린더 앱의 설정에 따라 시각이 달라질 수 있습니다.</li>
+        <li>환불·해지 기준은 일반 정보입니다. 실제 조건은 각 사업자의 최신 약관과 고객센터 안내가 우선하며, 개별 분쟁은 한국소비자원(1372)에 상담하세요.</li>
+      </ul>
+
+      <h2>문의</h2>
+      <p>오류 제보나 기능 제안은 <a href="https://github.com/ydnhayla/dday-keeper/issues" target="_blank" rel="noopener">GitHub 저장소의 이슈</a>로 남겨 주세요. 개인정보가 담긴 내용은 올리지 마세요.</p>
+
+      <p class="disclaimer">이 사이트는 개인이 운영하는 무료 도구이며, 특정 서비스나 발행처와 제휴 관계가 없습니다. 서비스 이름은 설명을 위해 사실대로 언급한 것이며 상표권은 각 권리자에게 있습니다.</p>
+
+      <div class="next-cta">
+        <div>
+          <b>지금 바로 목록을 만들어 보세요.</b>
+          <p>설치 없이, 30초면 첫 항목이 등록됩니다.</p>
+        </div>
+        <a class="btn btn-primary" href="./#add-form">항목 등록하기</a>
+      </div>
+    </div>
+  </article>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-bottom" style="border-top:0;margin-top:0">
+      <span>© <span id="year">2026</span> 만료일 지킴이 · 브라우저에서만 동작하는 무료 도구</span>
+      <span><a href="./about.html">소개</a> · <a href="./privacy.html">개인정보처리방침</a> · <a href="./#faq">FAQ</a></span>
+    </div>
+  </div>
+</footer>
+<script>
+(function(){
+  var t=document.querySelector('.nav-toggle'),n=document.getElementById('site-nav');
+  if(t&&n){t.addEventListener('click',function(){var o=n.classList.toggle('open');t.setAttribute('aria-expanded',String(o));});}
+  var y=document.getElementById('year'); if(y) y.textContent=String(new Date().getFullYear());
+})();
+</script>
+</body>
+</html>
