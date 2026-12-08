@@ -579,3 +579,80 @@ dialog.modal .modal-actions { display: flex; flex-wrap: wrap; gap: .5rem; justif
   body { background: #fff; }
   .ticket { break-inside: avoid; box-shadow: none; }
 }
+
+/* ===== 리차드 실무 & K-헤리티지 유니버스 (공통 링크 컴포넌트 · rv-verse) ===== */
+.rv-verse { margin: 44px auto 0; max-width: 1080px; padding: 0 20px; }
+.rv-verse .rv-verse__card {
+  position: relative; box-sizing: border-box; overflow: hidden;
+  padding: 26px 24px 22px; border-radius: 20px;
+  background: #fffdf8; border: 1px solid rgba(17, 26, 43, .10);
+  box-shadow: 0 1px 2px rgba(17, 26, 43, .04), 0 14px 34px -22px rgba(17, 26, 43, .30);
+  color: #1b2438; text-align: left;
+}
+.rv-verse .rv-verse__card::before {
+  content: ""; position: absolute; inset: 0 0 auto; height: 3px;
+  background: linear-gradient(90deg, #111a2b 0%, #2f5d62 36%, #c89b3c 68%, #b3452f 100%);
+}
+.rv-verse .rv-verse__eyebrow {
+  margin: 0 0 6px; font-size: 11px; font-weight: 700; letter-spacing: .16em;
+  text-transform: uppercase; color: #8a6a2f;
+}
+.rv-verse .rv-verse__eyebrow i {
+  display: inline-block; width: 6px; height: 6px; margin: 0 7px 2px 0;
+  background: #c89b3c; transform: rotate(45deg); border-radius: 1px;
+}
+.rv-verse .rv-verse__title {
+  margin: 0 0 7px; padding: 0; font-family: inherit; font-size: 19px; font-weight: 700;
+  line-height: 1.4; letter-spacing: -.01em; color: #111a2b;
+}
+.rv-verse .rv-verse__desc {
+  margin: 0 0 16px; max-width: 64ch; font-size: 13.5px; line-height: 1.65; color: #5b6478;
+}
+.rv-verse .rv-verse__grid {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px;
+  margin: 0; padding: 0; list-style: none;
+}
+.rv-verse .rv-verse__grid li { margin: 0; padding: 0; }
+.rv-verse .rv-verse__grid a {
+  display: flex; flex-direction: column; gap: 2px; box-sizing: border-box;
+  min-height: 62px; padding: 11px 13px; border-radius: 12px;
+  background: #fff; border: 1px solid rgba(17, 26, 43, .09);
+  color: #1b2438; text-decoration: none; transition: border-color .15s, background .15s, transform .15s;
+}
+.rv-verse .rv-verse__grid a:hover,
+.rv-verse .rv-verse__grid a:focus-visible {
+  border-color: rgba(200, 155, 60, .75); background: #fffaf0; transform: translateY(-1px);
+}
+.rv-verse .rv-verse__grid strong {
+  display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+  font-size: 13.5px; font-weight: 700; line-height: 1.35; color: #111a2b;
+}
+.rv-verse .rv-verse__grid span { font-size: 12px; line-height: 1.45; color: #6b7387; }
+.rv-verse .rv-verse__now {
+  font-style: normal; font-size: 10px; font-weight: 700; letter-spacing: .02em;
+  padding: 1px 6px; border-radius: 999px; color: #8a6a2f;
+  background: #fdf5e6; border: 1px solid rgba(200, 155, 60, .45);
+}
+.rv-verse .rv-verse__more {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px;
+  margin: 16px 0 0; padding-top: 14px; border-top: 1px dashed rgba(17, 26, 43, .14);
+  font-size: 12.5px; line-height: 1.5; color: #6b7387;
+}
+.rv-verse .rv-verse__more a {
+  color: #3f4a63; text-decoration: none; border-bottom: 1px solid rgba(63, 74, 99, .22);
+}
+.rv-verse .rv-verse__more a:hover,
+.rv-verse .rv-verse__more a:focus-visible { color: #111a2b; border-bottom-color: #c89b3c; }
+.rv-verse .rv-verse__note {
+  margin: 10px 0 0; font-size: 11.5px; line-height: 1.55; color: #8b93a4;
+}
+@media (max-width: 760px) {
+  .rv-verse { margin-top: 34px; padding: 0 16px; }
+  .rv-verse .rv-verse__card { padding: 22px 18px 18px; border-radius: 16px; }
+  .rv-verse .rv-verse__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .rv-verse .rv-verse__title { font-size: 17.5px; }
+}
+@media (max-width: 380px) {
+  .rv-verse .rv-verse__grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media print { .rv-verse { display: none !important; } }
